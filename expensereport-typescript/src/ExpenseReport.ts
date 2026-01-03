@@ -9,11 +9,10 @@ class Expense {
   }
 }
 
-function printReport(expenses: Expense[]) {
+function generateReport(expenses: Expense[]) {
+  let report = 'Expenses: ' + new Date().toISOString().substr(0, 10) + '\n'
   let totalExpenses = 0
   let mealExpenses = 0
-
-  process.stdout.write('Expenses: ' + new Date().toISOString().substr(0, 10) + '\n')
 
   for (const expense of expenses) {
     if (expense.type == 'dinner' || expense.type == 'breakfast') {
@@ -39,13 +38,19 @@ function printReport(expenses: Expense[]) {
         ? 'X'
         : ' '
 
-    process.stdout.write(expenseName + '\t' + expense.amount + '\t' + mealOverExpensesMarker + '\n')
-
+    report += expenseName + '\t' + expense.amount + '\t' + mealOverExpensesMarker + '\n'
     totalExpenses += expense.amount
   }
 
-  process.stdout.write('Meal Expenses: ' + mealExpenses + '\n')
-  process.stdout.write('Total Expenses: ' + totalExpenses + '\n')
+  report += 'Meal Expenses: ' + mealExpenses + '\n'
+  report += 'Total Expenses: ' + totalExpenses + '\n'
+
+  return report
+}
+
+function printReport(expenses: Expense[]): void {
+  const report = generateReport(expenses)
+  process.stdout.write(report)
 }
 
 export { printReport, Expense, ExpenseType }
