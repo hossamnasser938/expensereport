@@ -1,4 +1,4 @@
-import { printHelloWorld } from "./printHelloWorld"
+import { printHelloWorld } from "../printHelloWorld"
 
 describe(`printHelloWorld`, () => {
     it(`should always output Hello, World!`, () => {

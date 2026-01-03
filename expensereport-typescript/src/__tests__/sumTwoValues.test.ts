@@ -1,4 +1,4 @@
-import { sumTwoValues } from "./sumTwoValues";
+import { sumTwoValues } from "../sumTwoValues";
 
 describe(`sumTwoValues`, () => {
     it(`should always do the correct sum`, () => {
