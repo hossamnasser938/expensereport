@@ -58,17 +58,21 @@ function getReportBody(expenses: Expense[]) {
   return body
 }
 
+function layoutReport(header: string, body: string, footer: string) {
+  return header + body + footer
+}
+
 function generateReport(expenses: Expense[]) {
   const mealExpenses = calculateMealExpenses(expenses)
   const totalExpenses = calculateTotalExpenses(expenses)
 
-  let report = getReportHeader()
+  const header = getReportHeader()
 
-  report += getReportBody(expenses)
+  const body = getReportBody(expenses)
 
-  report += getReportFooter(mealExpenses, totalExpenses)
+  const footer = getReportFooter(mealExpenses, totalExpenses)
 
-  return report
+  return layoutReport(header, body, footer)
 }
 
 function printReport(expenses: Expense[]): void {
