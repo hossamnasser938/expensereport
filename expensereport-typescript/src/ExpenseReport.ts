@@ -50,12 +50,18 @@ function getReportFooter(mealExpenses: number, totalExpenses: number) {
   return 'Meal Expenses: ' + mealExpenses + '\n' + 'Total Expenses: ' + totalExpenses + '\n'
 }
 
+function getReportBody(expenses: Expense[]) {
+  let body = ''
+  for (const expense of expenses) {
+    body += getExpenseReportRow(expense)
+  }
+  return body
+}
+
 function generateReport(expenses: Expense[]) {
   let report = getReportHeader()
 
-  for (const expense of expenses) {
-    report += getExpenseReportRow(expense)
-  }
+  report += getReportBody(expenses)
 
   const mealExpenses = calculateMealExpenses(expenses)
 
