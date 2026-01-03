@@ -9,6 +9,22 @@ class Expense {
   }
 }
 
+function getExpenseName(expense: Expense) {
+  let expenseName = ''
+  switch (expense.type) {
+    case 'dinner':
+      expenseName = 'Dinner'
+      break
+    case 'breakfast':
+      expenseName = 'Breakfast'
+      break
+    case 'car-rental':
+      expenseName = 'Car Rental'
+      break
+  }
+  return expenseName
+}
+
 function generateReport(expenses: Expense[]) {
   let report = 'Expenses: ' + new Date().toISOString().substr(0, 10) + '\n'
   let totalExpenses = 0
@@ -19,18 +35,7 @@ function generateReport(expenses: Expense[]) {
       mealExpenses += expense.amount
     }
 
-    let expenseName = ''
-    switch (expense.type) {
-      case 'dinner':
-        expenseName = 'Dinner'
-        break
-      case 'breakfast':
-        expenseName = 'Breakfast'
-        break
-      case 'car-rental':
-        expenseName = 'Car Rental'
-        break
-    }
+    const expenseName = getExpenseName(expense)
 
     const mealOverExpensesMarker =
       (expense.type == 'dinner' && expense.amount > 5000) ||
