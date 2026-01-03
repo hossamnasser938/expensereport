@@ -37,6 +37,14 @@ function calculateMealExpenses(expenses: Expense[]) {
   return mealExpenses
 }
 
+function calculateTotalExpenses(expenses: Expense[]) {
+  let totalExpenses = 0
+  for (const expense of expenses) {
+    totalExpenses += expense.amount
+  }
+  return totalExpenses
+}
+
 function generateReport(expenses: Expense[]) {
   let report = 'Expenses: ' + new Date().toISOString().substr(0, 10) + '\n'
 
@@ -48,10 +56,7 @@ function generateReport(expenses: Expense[]) {
     report += expenseName + '\t' + expense.amount + '\t' + mealOverExpensesMarker + '\n'
   }
 
-  let totalExpenses = 0
-  for (const expense of expenses) {
-    totalExpenses += expense.amount
-  }
+  const totalExpenses = calculateTotalExpenses(expenses)
 
   report += 'Meal Expenses: ' + mealExpenses + '\n'
   report += 'Total Expenses: ' + totalExpenses + '\n'
