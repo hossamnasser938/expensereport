@@ -27,15 +27,20 @@ function getMealOverExpensesMarker(expense: Expense) {
     : ' '
 }
 
-function generateReport(expenses: Expense[]) {
-  let report = 'Expenses: ' + new Date().toISOString().substr(0, 10) + '\n'
-
+function calculateMealExpenses(expenses: Expense[]) {
   let mealExpenses = 0
   for (const expense of expenses) {
     if (expense.type == 'dinner' || expense.type == 'breakfast') {
       mealExpenses += expense.amount
     }
   }
+  return mealExpenses
+}
+
+function generateReport(expenses: Expense[]) {
+  let report = 'Expenses: ' + new Date().toISOString().substr(0, 10) + '\n'
+
+  const mealExpenses = calculateMealExpenses(expenses)
 
   for (const expense of expenses) {
     const expenseName = getExpenseName(expense.type)
