@@ -1,1 +1,1 @@
-export const sumTwoValues = (a: number, b: number): number => a + b;
+export const sumTwoValues = (a: number, b: number): number => a + b

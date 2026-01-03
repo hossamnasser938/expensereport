@@ -1,3 +1,3 @@
-import { printHelloWorld } from "./printHelloWorld";
+import { printHelloWorld } from './printHelloWorld'
 
 printHelloWorld()

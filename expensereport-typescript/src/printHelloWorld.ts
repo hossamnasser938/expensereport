@@ -1,5 +1,5 @@
-const message = 'Hello, World!\n';
+const message = 'Hello, World!\n'
 
 export const printHelloWorld = (): void => {
-  process.stdout.write(message);
+  process.stdout.write(message)
 }

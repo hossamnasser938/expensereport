@@ -1,4 +1,4 @@
-type ExpenseType = "dinner" | "breakfast" | "car-rental"
+type ExpenseType = 'dinner' | 'breakfast' | 'car-rental'
 
 class Expense {
   type: ExpenseType
@@ -13,36 +13,39 @@ function printReport(expenses: Expense[]) {
   let totalExpenses = 0
   let mealExpenses = 0
 
-  process.stdout.write("Expenses: " + new Date().toISOString().substr(0, 10) + "\n")
-
+  process.stdout.write('Expenses: ' + new Date().toISOString().substr(0, 10) + '\n')
 
   for (const expense of expenses) {
-    if (expense.type == "dinner" || expense.type == "breakfast") {
+    if (expense.type == 'dinner' || expense.type == 'breakfast') {
       mealExpenses += expense.amount
     }
 
-    let expenseName = ""
+    let expenseName = ''
     switch (expense.type) {
-      case "dinner":
-        expenseName = "Dinner"
+      case 'dinner':
+        expenseName = 'Dinner'
         break
-      case "breakfast":
-        expenseName = "Breakfast"
+      case 'breakfast':
+        expenseName = 'Breakfast'
         break
-      case "car-rental":
-        expenseName = "Car Rental"
+      case 'car-rental':
+        expenseName = 'Car Rental'
         break
     }
 
-    const mealOverExpensesMarker = expense.type == "dinner" && expense.amount > 5000 || expense.type == "breakfast" && expense.amount > 1000 ? "X" : " "
+    const mealOverExpensesMarker =
+      (expense.type == 'dinner' && expense.amount > 5000) ||
+      (expense.type == 'breakfast' && expense.amount > 1000)
+        ? 'X'
+        : ' '
 
-    process.stdout.write(expenseName + "\t" + expense.amount + "\t" + mealOverExpensesMarker + "\n")
+    process.stdout.write(expenseName + '\t' + expense.amount + '\t' + mealOverExpensesMarker + '\n')
 
     totalExpenses += expense.amount
   }
 
-  process.stdout.write("Meal Expenses: " + mealExpenses + "\n")
-  process.stdout.write("Total Expenses: " + totalExpenses + "\n")
+  process.stdout.write('Meal Expenses: ' + mealExpenses + '\n')
+  process.stdout.write('Total Expenses: ' + totalExpenses + '\n')
 }
 
-export {printReport, Expense, ExpenseType}
+export { printReport, Expense, ExpenseType }
