@@ -10,19 +10,14 @@ class Expense {
 }
 
 function getExpenseName(expense: Expense) {
-  let expenseName = ''
   switch (expense.type) {
     case 'dinner':
-      expenseName = 'Dinner'
-      break
+      return 'Dinner'
     case 'breakfast':
-      expenseName = 'Breakfast'
-      break
+      return 'Breakfast'
     case 'car-rental':
-      expenseName = 'Car Rental'
-      break
+      return 'Car Rental'
   }
-  return expenseName
 }
 
 function generateReport(expenses: Expense[]) {
