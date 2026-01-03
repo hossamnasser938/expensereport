@@ -51,8 +51,12 @@ function getExpenseReportRow(expense: Expense) {
   return expenseName + '\t' + expense.amount + '\t' + mealOverExpensesMarker + '\n'
 }
 
+function getReportHeader() {
+  return 'Expenses: ' + new Date().toISOString().substr(0, 10) + '\n'
+}
+
 function generateReport(expenses: Expense[]) {
-  let report = 'Expenses: ' + new Date().toISOString().substr(0, 10) + '\n'
+  let report = getReportHeader()
 
   for (const expense of expenses) {
     report += getExpenseReportRow(expense)
