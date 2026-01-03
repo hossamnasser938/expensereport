@@ -55,6 +55,10 @@ function getReportHeader() {
   return 'Expenses: ' + new Date().toISOString().substr(0, 10) + '\n'
 }
 
+function getReportFooter(mealExpenses: number, totalExpenses: number) {
+  return 'Meal Expenses: ' + mealExpenses + '\n' + 'Total Expenses: ' + totalExpenses + '\n'
+}
+
 function generateReport(expenses: Expense[]) {
   let report = getReportHeader()
 
@@ -66,8 +70,7 @@ function generateReport(expenses: Expense[]) {
 
   const totalExpenses = calculateTotalExpenses(expenses)
 
-  report += 'Meal Expenses: ' + mealExpenses + '\n'
-  report += 'Total Expenses: ' + totalExpenses + '\n'
+  report += getReportFooter(mealExpenses, totalExpenses)
 
   return report
 }
