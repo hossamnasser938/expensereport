@@ -9,8 +9,8 @@ class Expense {
   }
 }
 
-function getExpenseName(expense: Expense) {
-  switch (expense.type) {
+function getExpenseName(expenseType: ExpenseType) {
+  switch (expenseType) {
     case 'dinner':
       return 'Dinner'
     case 'breakfast':
@@ -30,7 +30,7 @@ function generateReport(expenses: Expense[]) {
       mealExpenses += expense.amount
     }
 
-    const expenseName = getExpenseName(expense)
+    const expenseName = getExpenseName(expense.type)
 
     const mealOverExpensesMarker =
       (expense.type == 'dinner' && expense.amount > 5000) ||
