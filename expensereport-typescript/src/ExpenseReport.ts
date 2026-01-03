@@ -54,11 +54,11 @@ function getExpenseReportRow(expense: Expense) {
 function generateReport(expenses: Expense[]) {
   let report = 'Expenses: ' + new Date().toISOString().substr(0, 10) + '\n'
 
-  const mealExpenses = calculateMealExpenses(expenses)
-
   for (const expense of expenses) {
     report += getExpenseReportRow(expense)
   }
+
+  const mealExpenses = calculateMealExpenses(expenses)
 
   const totalExpenses = calculateTotalExpenses(expenses)
 
