@@ -1,5 +1,3 @@
-import { printHelloWorld
-
-} from "./ExpenseReport";
+import { printHelloWorld } from "./printHelloWorld";
 
 printHelloWorld()
