@@ -45,15 +45,19 @@ function calculateTotalExpenses(expenses: Expense[]) {
   return totalExpenses
 }
 
+function getExpenseReportRow(expense: Expense) {
+  const expenseName = getExpenseName(expense.type)
+  const mealOverExpensesMarker = getMealOverExpensesMarker(expense)
+  return expenseName + '\t' + expense.amount + '\t' + mealOverExpensesMarker + '\n'
+}
+
 function generateReport(expenses: Expense[]) {
   let report = 'Expenses: ' + new Date().toISOString().substr(0, 10) + '\n'
 
   const mealExpenses = calculateMealExpenses(expenses)
 
   for (const expense of expenses) {
-    const expenseName = getExpenseName(expense.type)
-    const mealOverExpensesMarker = getMealOverExpensesMarker(expense)
-    report += expenseName + '\t' + expense.amount + '\t' + mealOverExpensesMarker + '\n'
+    report += getExpenseReportRow(expense)
   }
 
   const totalExpenses = calculateTotalExpenses(expenses)
