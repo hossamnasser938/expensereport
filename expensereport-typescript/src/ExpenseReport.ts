@@ -20,6 +20,13 @@ function getExpenseName(expenseType: ExpenseType) {
   }
 }
 
+function getMealOverExpensesMarker(expense: Expense) {
+  return (expense.type == 'dinner' && expense.amount > 5000) ||
+    (expense.type == 'breakfast' && expense.amount > 1000)
+    ? 'X'
+    : ' '
+}
+
 function generateReport(expenses: Expense[]) {
   let report = 'Expenses: ' + new Date().toISOString().substr(0, 10) + '\n'
   let totalExpenses = 0
@@ -32,11 +39,7 @@ function generateReport(expenses: Expense[]) {
 
     const expenseName = getExpenseName(expense.type)
 
-    const mealOverExpensesMarker =
-      (expense.type == 'dinner' && expense.amount > 5000) ||
-      (expense.type == 'breakfast' && expense.amount > 1000)
-        ? 'X'
-        : ' '
+    const mealOverExpensesMarker = getMealOverExpensesMarker(expense)
 
     report += expenseName + '\t' + expense.amount + '\t' + mealOverExpensesMarker + '\n'
     totalExpenses += expense.amount
