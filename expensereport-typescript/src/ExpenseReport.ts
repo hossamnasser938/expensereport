@@ -37,13 +37,14 @@ function generateReport(expenses: Expense[]) {
     }
   }
 
-  let totalExpenses = 0
   for (const expense of expenses) {
     const expenseName = getExpenseName(expense.type)
-
     const mealOverExpensesMarker = getMealOverExpensesMarker(expense)
-
     report += expenseName + '\t' + expense.amount + '\t' + mealOverExpensesMarker + '\n'
+  }
+
+  let totalExpenses = 0
+  for (const expense of expenses) {
     totalExpenses += expense.amount
   }
 
