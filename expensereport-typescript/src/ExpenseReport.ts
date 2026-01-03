@@ -59,13 +59,12 @@ function getReportBody(expenses: Expense[]) {
 }
 
 function generateReport(expenses: Expense[]) {
+  const mealExpenses = calculateMealExpenses(expenses)
+  const totalExpenses = calculateTotalExpenses(expenses)
+
   let report = getReportHeader()
 
   report += getReportBody(expenses)
-
-  const mealExpenses = calculateMealExpenses(expenses)
-
-  const totalExpenses = calculateTotalExpenses(expenses)
 
   report += getReportFooter(mealExpenses, totalExpenses)
 
